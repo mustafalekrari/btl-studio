@@ -3,12 +3,13 @@
 # (Colab / Kaggle : déjà installé)
 
 # Génération d'images
-diffusers>=0.31
-transformers>=4.49
+diffusers>=0.32
+transformers>=4.51,<5   # v5 non testée (code distant BiRefNet, noms de paramètres)
 accelerate>=1.0
 safetensors
 huggingface_hub
 peft
+bitsandbytes   # VLM en 4 bits sur GPU 16 Go (Linux/Colab)
 
 # Vision
 opencv-python-headless
