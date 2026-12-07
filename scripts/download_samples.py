@@ -65,7 +65,9 @@ def main() -> None:
             w.writerow([f"data/scenes/{s}", f"data/furniture/{m}", cx, by, wd, cat, "", ""])
     print(f"\n{len(ok_s)} scènes, {len(ok_f)} meubles, {len(rows)} lignes dans data/eval.csv")
     if not ok_s or not ok_f:
-        sys.exit(1)
+        print("\nUnsplash bloque les téléchargements automatiques depuis certains serveurs (erreur 403).\n"
+              "Télécharge les photos à la main depuis https://unsplash.com/photos/<identifiant> "
+              "(bouton « Download free ») et charge-les directement dans la démo.")
 
 
 if __name__ == "__main__":

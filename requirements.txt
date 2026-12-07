@@ -37,6 +37,5 @@ gradio>=4
 
 # Utilitaires
 pyyaml
-requests
 tqdm
 pytest
