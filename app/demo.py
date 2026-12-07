@@ -73,6 +73,22 @@ def content(gallery_sel, langue):
     return md
 
 
+def load_examples() -> list[list]:
+    """Exemples tirés de data/eval.csv (créé par scripts/download_samples.py)."""
+    import csv
+
+    root = Path(__file__).resolve().parents[1]
+    path = root / "data" / "eval.csv"
+    if not path.exists():
+        return []
+    out = []
+    for r in csv.DictReader(open(path, encoding="utf-8")):
+        s, f = root / r["scene"], root / r["furniture"]
+        if s.exists() and f.exists():
+            out.append([str(s), str(f), float(r["cx"]), float(r["base_y"]), float(r["width"]), r["categorie"]])
+    return out
+
+
 def build() -> gr.Blocks:
     with gr.Blocks(title="BTL Studio") as demo:
         gr.Markdown("# BTL Studio\nIntégration générative de mobilier + contenu marketing · Home BTL")
@@ -98,6 +114,10 @@ def build() -> gr.Blocks:
             cx = gr.Slider(0, 100, 50, step=1, label="Position horizontale (%)")
             base_y = gr.Slider(0, 100, 85, step=1, label="Contact avec le sol (% hauteur)")
             width = gr.Slider(5, 100, 35, step=1, label="Largeur du meuble (% image)")
+        examples = load_examples()
+        if examples:
+            gr.Examples(examples, [scene, furniture, cx, base_y, width, cat],
+                        label="Exemples (cliquer pour charger, puis Préparer)")
         btn_prep = gr.Button("Préparer", variant="secondary")
         info = gr.Markdown()
         with gr.Row():
